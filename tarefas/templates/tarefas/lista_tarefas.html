@@ -1,0 +1,31 @@
+{% extends 'tarefas/base.html' %} {% block content %}
+<div class="header-lista">
+  <h2>Minhas Tarefas</h2>
+  <a href="{% url 'criar_tarefa' %}" class="btn btn-add">Nova Tarefa</a>
+</div>
+
+{% if tarefas %}
+<ul class="lista-tarefas">
+  {% for tarefa in tarefas %}
+  <li>
+    <div>
+      <a href="{% url 'detalhe_tarefa' tarefa.pk %}">{{ tarefa.titulo }}</a>
+      <p class="data-tarefa">{{ tarefa.data|date:"d/m/Y" }}</p>
+    </div>
+    <div>
+      <a href="{% url 'editar_tarefa' tarefa.pk %}" class="btn btn-edit"
+        >Editar</a
+      >
+      <a href="{% url 'deletar_tarefa' tarefa.pk %}" class="btn btn-delete"
+        >Deletar</a
+      >
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>
+  Nenhuma tarefa encontrada.
+  <a href="{% url 'criar_tarefa' %}">Criar primeira tarefa</a>
+</p>
+{% endif %} {% endblock %}

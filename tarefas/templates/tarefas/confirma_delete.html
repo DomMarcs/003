@@ -1,0 +1,11 @@
+{% extends 'tarefas/base.html' %}
+
+{% block content %}
+    <h2>Confirmar Deleção</h2>
+    <p>Você tem certeza que quer deletar a tarefa "{{ tarefa.titulo }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-delete">Sim, deletar</button>
+        <a href="{% url 'detalhe_tarefa' tarefa.pk %}" class="link-voltar">Cancelar</a>
+    </form>
+{% endblock %}
